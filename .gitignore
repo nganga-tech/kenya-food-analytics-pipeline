@@ -1,0 +1,16 @@
+# Python & Virtual Envs
+venv/
+__pycache__/
+*.pyc
+
+# Environment & Secrets
+.env
+
+# Airflow Logs & Target Builds
+logs/
+dbt_project/target/
+dbt_project/dbt_packages/
+
+# OS/VS Code Junk
+.vscode/
+.DS_Store

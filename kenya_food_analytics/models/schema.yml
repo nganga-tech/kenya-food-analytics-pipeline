@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_commodity
+    columns:
+      - name: commodity_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_market
+    columns:
+      - name: market_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_prices
+    columns:
+      - name: commodity_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_commodity')
+                field: commodity_key
+      - name: market_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_market')
+                field: market_key
